@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Plant Store - Bonsai Corner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .bonsai-layout {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .bonsai-products {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .bonsai-sidebar {
+            flex: 1;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            height: fit-content;
+        }
+        .care-tip {
+            margin-bottom: 1.5rem;
+        }
+        .care-tip h4 {
+            color: var(--earth-brown);
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">The Plant Store</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="urban-seedlings.html">Urban Seedlings</a></li>
+                <li><a href="bonsai.html">Bonsai Corner</a></li>
+                <li><a href="planters.html">Planters</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Bonsai Corner</h1>
+        <p>Find your inner peace with our curated collection of Bonsai.</p>
+
+        <div class="bonsai-layout">
+            <div class="bonsai-products" id="bonsai-container">
+                <!-- Products injected here -->
+            </div>
+
+            <aside class="bonsai-sidebar">
+                <h3>Bonsai Care Basics</h3>
+
+                <div class="care-tip">
+                    <h4>Watering</h4>
+                    <p>Check your bonsai daily. Water when the soil surface is dry.</p>
+                </div>
+
+                <div class="care-tip">
+                    <h4>Pruning</h4>
+                    <p>Trim back new growth to maintain the shape of the tree.</p>
+                </div>
+
+                <div class="care-tip">
+                    <h4>Wiring</h4>
+                    <p>Use aluminum or copper wire to guide branches into desired positions.</p>
+                </div>
+
+                <div class="care-tip">
+                    <h4>Winter Storage</h4>
+                    <p>Most bonsai need a dormancy period. Keep them in a cool, protected spot.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 The Plant Store. All rights reserved.</p>
+        <p>123 Green Street, NYC, NY 10001</p>
+    </footer>
+
+    <script src="data/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bonsai = products.filter(p => p.category === 'bonsai');
+            const container = document.getElementById('bonsai-container');
+
+            container.innerHTML = bonsai.map(product => `
+                <div class="product-card" onclick="window.location.href='product.html?id=${product.id}'">
+                    <img src="${product.image}" alt="${product.name}">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-price">$${product.price.toFixed(2)}</p>
+                        <div class="product-actions">
+                            <button class="btn" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        });
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.quantity++;
+            else cart.push({ ...product, quantity: 1 });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`${product.name} added to cart!`);
+        }
+    </script>
+</body>
+</html>
