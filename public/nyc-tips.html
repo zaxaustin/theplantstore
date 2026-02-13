@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Plant Store - NYC Apartment Survival</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .survival-tip {
+            display: flex;
+            align-items: flex-start;
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .survival-tip img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 1.5rem;
+        }
+        .tip-content h3 {
+            margin-top: 0;
+            color: var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">The Plant Store</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="urban-seedlings.html">Urban Seedlings</a></li>
+                <li><a href="bonsai.html">Bonsai Corner</a></li>
+                <li><a href="planters.html">Planters</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="text-center">NYC Apartment Survival Guide</h1>
+        <p class="text-center" style="max-width: 600px; margin: 0 auto 2rem;">Plants in the city have it rough. Radiators, low light, and dry air can be killers. Here is how to fight back.</p>
+
+        <div class="survival-tip">
+            <img src="https://placehold.co/100x100?text=Radiator" alt="Radiator">
+            <div class="tip-content">
+                <h3>The Radiator Menace</h3>
+                <p>Steam radiators blast hot, dry air that can crisp up tropical plants in hours. <strong>Solution:</strong> Keep plants at least 3 feet away from radiators, or place a shelf above the radiator to deflect the heat.</p>
+            </div>
+        </div>
+
+        <div class="survival-tip">
+            <img src="https://placehold.co/100x100?text=Light" alt="Low Light">
+            <div class="tip-content">
+                <h3>The "Courtyard View" (No Light)</h3>
+                <p>If your window faces a brick wall, you have low light. <strong>Solution:</strong> Stick to Snake Plants, ZZ Plants, and Pothos. They don't just survive; they thrive in dim corners. Alternatively, get a simple grow light.</p>
+            </div>
+        </div>
+
+        <div class="survival-tip">
+            <img src="https://placehold.co/100x100?text=Humidity" alt="Humidity">
+            <div class="tip-content">
+                <h3>Sahara-Level Humidity</h3>
+                <p>Winter heating sucks moisture out of the air. <strong>Solution:</strong> Group plants together to create a microclimate, use a pebble tray with water, or buy a small humidifier.</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-2">
+            <a href="urban-seedlings.html" class="btn">Shop NYC-Ready Plants</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 The Plant Store. All rights reserved.</p>
+        <p>123 Green Street, NYC, NY 10001</p>
+    </footer>
+    <script src="js/cart.js"></script>
+</body>
+</html>

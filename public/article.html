@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Plant Store - Article</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .article-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 2rem auto;
+            line-height: 1.8;
+        }
+        .article-content h1 {
+            color: var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">The Plant Store</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="urban-seedlings.html">Urban Seedlings</a></li>
+                <li><a href="bonsai.html">Bonsai Corner</a></li>
+                <li><a href="planters.html">Planters</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="article-content" id="article-container">
+            <!-- Content loaded via JS -->
+            <p>Loading article...</p>
+        </div>
+        <div class="text-center">
+            <a href="education.html" class="btn">Back to Library</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 The Plant Store. All rights reserved.</p>
+        <p>123 Green Street, NYC, NY 10001</p>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script>
+        const articles = {
+            "bonsai-basics": {
+                title: "Bonsai for Beginners",
+                content: `
+                    <p>Bonsai is the art of growing ornamental, artificially dwarfed varieties of trees and shrubs in pots. It is not a genetically dwarf tree, but a normal tree kept small through pruning and confinement.</p>
+                    <h3>Placement</h3>
+                    <p>Most bonsai are outdoor trees. They need the changing seasons. Only tropical species like Ficus can survive indoors year-round.</p>
+                    <h3>Watering</h3>
+                    <p>Never let the root ball dry out completely, but don't let it sit in water. Water when the top soil feels slightly dry.</p>
+                `
+            },
+            "watering-101": {
+                title: "Watering 101",
+                content: `
+                    <p>Watering seems simple, but it's where most new plant parents go wrong.</p>
+                    <h3>The Finger Test</h3>
+                    <p>Stick your finger about an inch into the soil. If it feels dry, it's time to water. If it's damp, wait a day or two.</p>
+                    <h3>Drainage is Key</h3>
+                    <p>Always use a pot with drainage holes. If your decorative pot doesn't have holes, keep the plant in its plastic nursery pot and place that inside the decorative one.</p>
+                `
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const container = document.getElementById('article-container');
+
+        if (articles[id]) {
+            document.title = `${articles[id].title} - The Plant Store`;
+            container.innerHTML = `
+                <h1>${articles[id].title}</h1>
+                ${articles[id].content}
+            `;
+        } else {
+            container.innerHTML = `<h1>Article Not Found</h1><p>Sorry, we couldn't find the article you were looking for.</p>`;
+        }
+    </script>
+</body>
+</html>

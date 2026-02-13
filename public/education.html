@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Plant Store - Education</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .article-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .article-card h2 {
+            color: var(--primary-green);
+            margin-top: 0;
+        }
+        .article-card a {
+            color: var(--earth-brown);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .article-card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">The Plant Store</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="urban-seedlings.html">Urban Seedlings</a></li>
+                <li><a href="bonsai.html">Bonsai Corner</a></li>
+                <li><a href="planters.html">Planters</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="text-center">Plant Care Library</h1>
+        <p class="text-center">Learn how to keep your green friends happy.</p>
+
+        <div class="article-list">
+            <div class="article-card">
+                <h2>How to Keep Plants Alive in a NYC Apartment</h2>
+                <p>Dealing with low light, radiators, and drafty windows? Here is your survival guide.</p>
+                <a href="nyc-tips.html">Read More &rarr;</a>
+            </div>
+
+            <div class="article-card">
+                <h2>Bonsai for Beginners</h2>
+                <p>Don't be intimidated by these tiny trees. Learn the basics of pruning and patience.</p>
+                <a href="article.html?id=bonsai-basics">Read More &rarr;</a>
+            </div>
+
+            <div class="article-card">
+                <h2>Watering 101</h2>
+                <p>Overwatering is the #1 killer of houseplants. Learn how to check soil moisture effectively.</p>
+                <a href="article.html?id=watering-101">Read More &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 The Plant Store. All rights reserved.</p>
+        <p>123 Green Street, NYC, NY 10001</p>
+    </footer>
+    <script src="js/cart.js"></script>
+</body>
+</html>
